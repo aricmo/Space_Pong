@@ -1,0 +1,55 @@
+[gd_scene load_steps=12 format=3 uid="uid://bel3lwsvc2uc3"]
+
+[ext_resource type="PackedScene" uid="uid://s7enbp56f256" path="res://components/paddles/basic_paddle.tscn" id="1_xxpg5"]
+[ext_resource type="Texture2D" uid="uid://1fcfep77mg20" path="res://assets/textures/spaces/galaxy_space.png" id="2_kek77"]
+[ext_resource type="PackedScene" uid="uid://cg1m4evi8c35o" path="res://components/other/spawner.tscn" id="3_spct4"]
+[ext_resource type="PackedScene" uid="uid://bn368pidqsqgs" path="res://rules_goals/game_logic.tscn" id="3_umelw"]
+[ext_resource type="Texture2D" uid="uid://r2ctwcml6yao" path="res://assets/textures/paddles/space paddle.png" id="4_4c57u"]
+[ext_resource type="PackedScene" uid="uid://bis7afjjuwypq" path="res://hud.tscn" id="4_4868o"]
+[ext_resource type="PackedScene" uid="uid://cg8ibi18um3vg" path="res://spaces/basic_space.tscn" id="4_nvjpm"]
+[ext_resource type="PackedScene" uid="uid://c7l70grmkauij" path="res://components/balls/basic_ball.tscn" id="4_rffv2"]
+[ext_resource type="Texture2D" uid="uid://c15mxt1bb4cyt" path="res://assets/textures/balls/basic_ball_3.png" id="5_272bh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_guyqd"]
+size = Vector2(10, 1080)
+
+[sub_resource type="SystemFont" id="SystemFont_24cl0"]
+font_italic = true
+
+[node name="Main" type="Node2D"]
+metadata/_edit_vertical_guides_ = [-933.0]
+
+[node name="BasicSpace" parent="." instance=ExtResource("4_nvjpm")]
+position = Vector2(-3, -9)
+background_texture = ExtResource("2_kek77")
+
+[node name="BasicPaddleLeft" parent="." instance=ExtResource("1_xxpg5")]
+position = Vector2(64, 512)
+texture = ExtResource("4_4c57u")
+tint = Color(0.700502, 0.656162, 0.993114, 1)
+
+[node name="BasicPaddleRight" parent="." instance=ExtResource("1_xxpg5")]
+position = Vector2(1847, 509)
+player = 1
+texture = ExtResource("4_4c57u")
+tint = Color(0.672225, 0.618847, 0.992294, 1)
+
+[node name="BallSpawner" parent="." groups=["ball spawners"] instance=ExtResource("3_spct4")]
+position = Vector2(967, 531)
+spawn_area = SubResource("RectangleShape2D_guyqd")
+life_time = 0.0
+
+[node name="BasicBall" parent="BallSpawner" instance=ExtResource("4_rffv2")]
+position = Vector2(-3, 3)
+collision_mask = 143
+linear_velocity = Vector2(353.553, 353.553)
+initial_speed = 500.0
+texture = ExtResource("5_272bh")
+tint = Color(0.777973, 0.613451, 0.72384, 1)
+
+[node name="GameLogic" parent="." instance=ExtResource("3_umelw")]
+
+[node name="HUD" parent="." instance=ExtResource("4_4868o")]
+color = Color(0.301045, 0.299183, 0.663167, 1)
+font_size = 111.0
+font = SubResource("SystemFont_24cl0")
